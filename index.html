@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Web</title>
+<style>
+    /* ====== GLOBAL STYLES ====== */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #0d1b2a;
+        color: #ffffff;
+        overflow-x: hidden;
+        position: relative;
+    }
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* ====== ANIMATED NEON BACKGROUND ====== */
+    .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #00bfff, #ff00ff);
+        opacity: 0.7;
+        pointer-events: none;
+        animation: float 6s infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) scale(0.5); opacity: 0.5; }
+        50% { transform: translateY(-600px) scale(1); opacity: 1; }
+        100% { transform: translateY(0) scale(0.5); opacity: 0.5; }
+    }
+
+    /* ====== HEADER ====== */
+    header {
+        text-align: center;
+        padding: 50px 20px 20px;
+        background: radial-gradient(circle, #0d1b2a, #1b263b);
+        box-shadow: 0 0 20px #00bfff50;
+        position: relative;
+        z-index: 1;
+    }
+    header h1 {
+        font-size: 3em;
+        color: #00bfff;
+        text-shadow: 0 0 15px #00bfff, 0 0 30px #00bfff50;
+        margin: 0;
+    }
+    header p {
+        font-size: 1.2em;
+        color: #a0c4ff;
+        margin-top: 10px;
+    }
+
+    /* ====== PERSUASIVE INTRO ====== */
+    .intro {
+        text-align: center;
+        padding: 30px 20px;
+        max-width: 900px;
+        margin: auto;
+        color: #c0e0ff;
+        text-shadow: 0 0 10px #00bfff;
+        font-size: 1.1em;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ====== PRICING SECTION ====== */
+    .pricing {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 40px 20px;
+        position: relative;
+        z-index: 1;
+    }
+    .price-card {
+        background: #1b263b;
+        padding: 25px 20px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 0 15px #00bfff50;
+        transition: transform 0.3s, box-shadow 0.3s;
+        width: 200px;
+    }
+    .price-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 25px #00bfff70, 0 0 35px #ff00ff50;
+    }
+    .price-card h3 {
+        font-size: 1.5em;
+        color: #00bfff;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px #00bfff;
+    }
+    .price-card p {
+        font-size: 1.1em;
+        color: #c0e0ff;
+        margin-bottom: 15px;
+    }
+    .price-card span {
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #ff00ff;
+        text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff50;
+    }
+
+    /* ====== EXAMPLES SECTION ====== */
+    .examples {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        padding: 50px 20px;
+        background: #0d1b2a;
+        position: relative;
+        z-index: 1;
+    }
+    .card {
+        background: #1b263b;
+        border-radius: 15px;
+        width: 250px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 0 15px #00bfff40;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 25px #00bfff70, 0 0 35px #ff00ff50;
+    }
+    .card h3 {
+        margin: 15px 0;
+        color: #00bfff;
+        text-shadow: 0 0 10px #00bfff;
+    }
+    .card p {
+        font-size: 0.95em;
+        color: #a0c4ff;
+    }
+    .card a {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: #00bfff;
+        color: #0d1b2a;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: background 0.3s, box-shadow 0.3s;
+        box-shadow: 0 0 10px #00bfff50;
+    }
+    .card a:hover {
+        background: #ff00ff;
+        box-shadow: 0 0 15px #ff00ff70, 0 0 25px #00bfff70;
+    }
+
+    /* ====== CONTACT BUTTON ====== */
+    .contact {
+        text-align: center;
+        padding: 50px 20px;
+        position: relative;
+        z-index: 1;
+    }
+    .contact a {
+        display: inline-block;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        background: #00bfff;
+        color: #0d1b2a;
+        font-weight: bold;
+        border-radius: 10px;
+        box-shadow: 0 0 15px #00bfff70;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .contact a:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 25px #ff00ff90, 0 0 35px #00bfff90;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #0d1b2a;
+        color: #a0c4ff;
+        font-size: 0.9em;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 768px) {
+        .examples, .pricing { flex-direction: column; align-items: center; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Your Web</h1>
+    <p>Showcasing My Websites, Animations & Games</p>
+</header>
+
+<section class="intro">
+    <p>Our websites and products are designed to make your <strong>business, learning, and celebrations</strong> easier, stylish, and fully managed.  
+    Whether it's creating interactive websites, fun animations, or engaging games, we help you save time, impress your audience, and keep everything organized in a cool way.</p>
+</section>
+
+<!-- PRICING SECTION -->
+<section class="pricing">
+    <div class="price-card">
+        <h3>Website Making</h3>
+        <p>Professional & Interactive Websites</p>
+        <span>₹200</span>
+    </div>
+    <div class="price-card">
+        <h3>Game Making</h3>
+        <p>Fun & Engaging Games</p>
+        <span>₹100</span>
+    </div>
+    <div class="price-card">
+        <h3>Animation/Card Making</h3>
+        <p>Stylish Animated Cards</p>
+        <span>₹50</span>
+    </div>
+</section>
+
+<section class="examples">
+    <div class="card">
+        <h3>DataVerse Website</h3>
+        <p>Interactive CHSE answers and Data Science content website.</p>
+        <a href="https://green14122006.github.io/Data-science-website/" target="_blank">View Project</a>
+    </div>
+    <div class="card">
+        <h3>Birthday 3D Cube</h3>
+        <p>A fun 3D animated birthday wish page.</p>
+        <a href="https://green14122006.github.io/Birthday-3d-cube/" target="_blank">View Project</a>
+    </div>
+    <div class="card">
+        <h3>Snake Game</h3>
+        <p>Classic snake game built in HTML, CSS & JS.</p>
+        <a href="https://green14122006.github.io/My-first-game/" target="_blank">View Project</a>
+    </div>
+    <div class="card">
+        <h3>Brick Breaker Game</h3>
+        <p>Interactive brick breaker game made with JavaScript.</p>
+        <a href="https://green14122006.github.io/Break/" target="_blank">View Project</a>
+    </div>
+</section>
+
+<section class="contact">
+    <a href="https://wa.me/918093179997" target="_blank">Contact Me on WhatsApp</a>
+</section>
+
+<footer>
+    &copy; 2025 Your Web. All Rights Reserved.
+</footer>
+
+<!-- NEON PARTICLES SCRIPT -->
+<script>
+    const body = document.body;
+    for(let i = 0; i < 40; i++){
+        let particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.width = particle.style.height = Math.random() * 15 + 5 + 'px';
+        particle.style.left = Math.random() * window.innerWidth + 'px';
+        particle.style.animationDuration = 4 + Math.random() * 6 + 's';
+        particle.style.background = `linear-gradient(45deg, #00bfff, #ff00ff)`;
+        body.appendChild(particle);
+    }
+</script>
+
+</body>
+</html>
